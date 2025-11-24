@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | NexusBite</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --bg-dark: #0f0f14;
+        --bg-card: #1a1a24;
+        --bg-card-light: #232332;
+        --accent-primary: #ff5a1f;
+        --accent-secondary: #00e6b8;
+        --accent-tertiary: #ff2975;
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0c0;
+        --text-muted: #6c6c80;
+        --border-radius: 16px;
+        --border-radius-sm: 8px;
+        --border-radius-lg: 24px;
+        --shadow-glow: 0 0 20px rgba(255, 90, 31, 0.3);
+        --shadow-glow-secondary: 0 0 20px rgba(0, 230, 184, 0.3);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar Styles */
+      .sidebar {
+        width: 280px;
+        background: var(--bg-card);
+        padding: 25px 0;
+        transition: var(--transition);
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        padding: 0 25px 25px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        margin-bottom: 25px;
+      }
+
+      .logo i {
+        font-size: 28px;
+        margin-right: 12px;
+        color: var(--accent-primary);
+        text-shadow: var(--shadow-glow);
+      }
+
+      .logo h1 {
+        font-size: 22px;
+        font-weight: 700;
+        background: linear-gradient(to right, #ffffff, var(--accent-secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-links {
+        list-style: none;
+        padding: 0 15px;
+      }
+
+      .nav-links li {
+        margin-bottom: 8px;
+      }
+
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        padding: 14px 18px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-radius: var(--border-radius);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: rgba(255, 90, 31, 0.1);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-glow);
+      }
+
+      .nav-links a::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--accent-primary);
+        transform: scaleY(0);
+        transition: var(--transition);
+      }
+
+      .nav-links a.active::before {
+        transform: scaleY(1);
+      }
+
+      .nav-links i {
+        margin-right: 12px;
+        font-size: 20px;
+        width: 24px;
+        text-align: center;
+      }
+
+      /* Main Content Styles */
+      .main-content {
+        flex: 1;
+        padding: 25px;
+        overflow-y: auto;
+        background: radial-gradient(
+            circle at top right,
+            rgba(255, 90, 31, 0.05),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(0, 230, 184, 0.05),
+            transparent 40%
+          );
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .header h2 {
+        font-weight: 600;
+        font-size: 28px;
+        background: linear-gradient(to right, #ffffff, var(--accent-secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .user-info img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--accent-primary);
+        box-shadow: var(--shadow-glow);
+      }
+
+      .user-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .user-name {
+        font-weight: 500;
+      }
+
+      .user-role {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      /* Card Styles */
+      .card {
+        background: var(--bg-card);
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        margin-bottom: 25px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: var(--transition);
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      .card-header {
+        padding: 20px 25px;
+        background: rgba(255, 255, 255, 0.02);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .card-header h3 {
+        font-weight: 600;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .card-header h3 i {
+        color: var(--accent-primary);
+      }
+
+      .card-body {
+        padding: 25px;
+      }
+
+      /* Form Styles */
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -12px;
+      }
+
+      .form-col {
+        flex: 1;
+        padding: 0 12px;
+        min-width: 250px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 14px 18px;
+        background: var(--bg-card-light);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--border-radius-sm);
+        font-size: 14px;
+        color: var(--text-primary);
+        transition: var(--transition);
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--accent-primary);
+        box-shadow: var(--shadow-glow);
+      }
+
+      .form-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23b0b0c0' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 18px center;
+        background-size: 16px;
+      }
+
+      textarea.form-control {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      /* Image Upload Styles */
+      .image-upload {
+        border: 2px dashed rgba(255, 255, 255, 0.1);
+        border-radius: var(--border-radius);
+        padding: 30px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .image-upload:hover {
+        border-color: var(--accent-primary);
+        background: rgba(255, 90, 31, 0.05);
+      }
+
+      .image-upload i {
+        font-size: 48px;
+        color: var(--text-muted);
+        margin-bottom: 15px;
+        transition: var(--transition);
+      }
+
+      .image-upload:hover i {
+        color: var(--accent-primary);
+      }
+
+      .image-upload p {
+        color: var(--text-muted);
+        margin-bottom: 5px;
+        transition: var(--transition);
+      }
+
+      .image-upload:hover p {
+        color: var(--text-secondary);
+      }
+
+      .image-upload input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      .image-preview {
+        margin-top: 20px;
+        display: none;
+      }
+
+      .image-preview img {
+        max-width: 100%;
+        max-height: 200px;
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Hours Input Styles */
+      .hours-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .day-hours {
+        background: var(--bg-card-light);
+        padding: 15px;
+        border-radius: var(--border-radius-sm);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .day-hours label {
+        font-size: 14px;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      /* Menu Items Styles */
+      .menu-items {
+        margin-top: 20px;
+      }
+
+      .menu-item {
+        background: var(--bg-card-light);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        margin-bottom: 15px;
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: var(--transition);
+      }
+
+      .menu-item:hover {
+        border-color: var(--accent-primary);
+        box-shadow: var(--shadow-glow);
+      }
+
+      .menu-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .menu-item-title {
+        font-weight: 600;
+        font-size: 18px;
+        color: var(--text-primary);
+      }
+
+      .menu-item-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .menu-item-actions button {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-secondary);
+        width: 36px;
+        height: 36px;
+        border-radius: var(--border-radius-sm);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .menu-item-actions button:hover {
+        background: var(--accent-primary);
+        color: white;
+        box-shadow: var(--shadow-glow);
+      }
+
+      .menu-item-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .special-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 90, 31, 0.2);
+        color: var(--accent-primary);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-top: 10px;
+        border: 1px solid rgba(255, 90, 31, 0.3);
+      }
+
+      .popular-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 41, 117, 0.2);
+        color: var(--accent-tertiary);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-top: 10px;
+        border: 1px solid rgba(255, 41, 117, 0.3);
+      }
+
+      /* Button Styles */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 24px;
+        border: none;
+        border-radius: var(--border-radius-sm);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .btn-primary {
+        background: var(--accent-primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #ff6a3c;
+        box-shadow: var(--shadow-glow);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-secondary);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-primary);
+      }
+
+      .btn-success {
+        background: var(--accent-secondary);
+        color: var(--bg-dark);
+      }
+
+      .btn-success:hover {
+        background: #1affc6;
+        box-shadow: var(--shadow-glow-secondary);
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid var(--accent-primary);
+        color: var(--accent-primary);
+      }
+
+      .btn-outline:hover {
+        background: rgba(255, 90, 31, 0.1);
+        box-shadow: var(--shadow-glow);
+      }
+
+      .btn-sm {
+        padding: 10px 18px;
+        font-size: 13px;
+      }
+
+      /* Toggle Switch */
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 26px;
+      }
+
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--bg-card-light);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: 0.4s;
+        border-radius: 26px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 4px;
+        bottom: 3px;
+        background-color: var(--text-secondary);
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--accent-secondary);
+        border-color: var(--accent-secondary);
+      }
+
+      input:checked + .slider:before {
+        background-color: white;
+        transform: translateX(24px);
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-content {
+        background: var(--bg-card);
+        border-radius: var(--border-radius-lg);
+        width: 90%;
+        max-width: 700px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+      }
+
+      .modal-content::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          var(--accent-primary),
+          var(--accent-secondary),
+          var(--accent-tertiary)
+        );
+        border-radius: var(--border-radius-lg);
+        z-index: -1;
+        opacity: 0.7;
+      }
+
+      .modal-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-header h3 {
+        font-weight: 600;
+        font-size: 22px;
+        background: linear-gradient(to right, #ffffff, var(--accent-secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .modal-close {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-secondary);
+        width: 36px;
+        height: 36px;
+        border-radius: var(--border-radius-sm);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-close:hover {
+        background: var(--accent-primary);
+        color: white;
+        box-shadow: var(--shadow-glow);
+      }
+
+      .modal-body {
+        padding: 25px;
+      }
+
+      .modal-footer {
+        padding: 20px 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+      }
+
+      /* Notification Styles */
+      .notification {
+        position: fixed;
+        top: 25px;
+        right: 25px;
+        padding: 18px 24px;
+        border-radius: var(--border-radius);
+        color: white;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        z-index: 1100;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transform: translateX(150%);
+        transition: transform 0.4s ease;
+        border-left: 4px solid;
+        background: var(--bg-card);
+      }
+
+      .notification.show {
+        transform: translateX(0);
+      }
+
+      .notification-success {
+        border-left-color: var(--accent-secondary);
+      }
+
+      .notification-success i {
+        color: var(--accent-secondary);
+      }
+
+      .notification-error {
+        border-left-color: var(--accent-tertiary);
+      }
+
+      .notification-error i {
+        color: var(--accent-tertiary);
+      }
+
+      /* Hidden form fields for menu items */
+      .hidden-menu-fields {
+        display: none;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 1200px) {
+        .container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          padding: 15px 0;
+        }
+
+        .nav-links {
+          display: flex;
+          overflow-x: auto;
+          padding: 0 10px;
+        }
+
+        .nav-links li {
+          margin-bottom: 0;
+          margin-right: 10px;
+        }
+
+        .nav-links a {
+          white-space: nowrap;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .form-col {
+          flex: 100%;
+        }
+
+        .menu-item-details {
+          grid-template-columns: 1fr;
+        }
+
+        .header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+
+        .user-info {
+          align-self: flex-end;
+        }
+
+        .hours-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="logo">
+          <i class="fas fa-utensils"></i>
+          <h1>NexusBite Admin</h1>
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a href="#" class="active"
+              ><i class="fas fa-tachometer-alt"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="#"><i class="fas fa-store"></i> Restaurants</a>
+          </li>
+          <li>
+            <a href="#"><i class="fas fa-list-alt"></i> Menu Items</a>
+          </li>
+          <li>
+            <a href="#"><i class="fas fa-shopping-cart"></i> Orders</a>
+          </li>
+          <li>
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="header">
+          <h2>Add New Restaurant</h2>
+          <div class="user-info">
+            <img
+              src="https://ui-avatars.com/api/?name=Admin+User&background=ff5a1f&color=fff"
+              alt="Admin User"
+            />
+            <div class="user-details">
+              <span class="user-name">{{request.user}}</span>
+              <span class="user-role">Super Administrator</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="restaurant-form" method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-store"></i> Restaurant Account</h3>
+              <div style="display: flex; align-items: center; gap: 10px">
+                
+                </label>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-col">
+                  <div class="form-group">
+                    <label for="restaurant-name"
+                      >Restaurant Username Account</label
+                    >
+                    <input
+                      type="text"
+                      id="restaurant-name"
+                      name="username"
+                      class="form-control"
+                      placeholder="Enter restaurant username"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-col">
+                  <div class="form-group">
+                    <label for="contact-email">Email *</label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      class="form-control"
+                      placeholder="email@example.com"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-col">
+                  <div class="form-group">
+                    <label for="contact-email">Password *</label>
+                    <input
+                      type="password"
+                      id="contact-email"
+                      name="password"
+                      class="form-control"
+                      placeholder="email@example.com"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Restaurant Form -->
+          <!-- Restaurant Details Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-store"></i> Restaurant Details</h3>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <span>Active Restaurant</span>
+                <label class="toggle-switch">
+                  <input
+                    type="checkbox"
+                    id="restaurant-active"
+                    name="active"
+                    checked
+                  />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-col">
+                  <div class="form-group">
+                    <label for="restaurant-name">Restaurant Name *</label>
+                    <input
+                      type="text"
+                      id="restaurant-name"
+                      name="restaurant-name"
+                      class="form-control"
+                      placeholder="Enter restaurant name"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-col">
+                  <div class="form-group">
+                    <label for="cuisine-type">Cuisine Type *</label>
+                    <select
+                      id="cuisine-type"
+                      name="cuisine_type"
+                      class="form-control form-select"
+                      multiple
+                      required
+                    >
+                      <option value="italian">Italian</option>
+                      <option value="mexican">Mexican</option>
+                      <option value="chinese">Chinese</option>
+                      <option value="indian">Indian</option>
+                      <option value="american">American</option>
+                      <option value="japanese">Japanese</option>
+                      <option value="thai">Thai</option>
+                      <option value="mediterranean">Mediterranean</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="restaurant-address">Address *</label>
+                <textarea
+                  id="restaurant-address"
+                  name="address"
+                  class="form-control"
+                  placeholder="Enter full address"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-col">
+                  <div class="form-group">
+                    <label for="contact-phone">Contact Phone *</label>
+                    <input
+                      type="tel"
+                      id="contact-phone"
+                      name="phone"
+                      class="form-control"
+                      placeholder="(123) 456-7890"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Opening Hours</label>
+                <div class="hours-container">
+                  <div class="day-hours">
+                    <label>Monday</label>
+                    <input
+                      type="text"
+                      name="hours_monday"
+                      class="form-control"
+                      placeholder="9:00 AM - 10:00 PM"
+                    />
+                  </div>
+                  <div class="day-hours">
+                    <label>Tuesday</label>
+                    <input
+                      type="text"
+                      name="hours_tuesday"
+                      class="form-control"
+                      placeholder="9:00 AM - 10:00 PM"
+                    />
+                  </div>
+                  <div class="day-hours">
+                    <label>Wednesday</label>
+                    <input
+                      type="text"
+                      name="hours_wednesday"
+                      class="form-control"
+                      placeholder="9:00 AM - 10:00 PM"
+                    />
+                  </div>
+                  <div class="day-hours">
+                    <label>Thursday</label>
+                    <input
+                      type="text"
+                      name="hours_thursday"
+                      class="form-control"
+                      placeholder="9:00 AM - 10:00 PM"
+                    />
+                  </div>
+                  <div class="day-hours">
+                    <label>Friday</label>
+                    <input
+                      type="text"
+                      name="hours_friday"
+                      class="form-control"
+                      placeholder="9:00 AM - 11:00 PM"
+                    />
+                  </div>
+                  <div class="day-hours">
+                    <label>Saturday</label>
+                    <input
+                      type="text"
+                      name="hours_saturday"
+                      class="form-control"
+                      placeholder="10:00 AM - 11:00 PM"
+                    />
+                  </div>
+                  <div class="day-hours">
+                    <label>Sunday</label>
+                    <input
+                      type="text"
+                      name="hours_sunday"
+                      class="form-control"
+                      placeholder="10:00 AM - 9:00 PM"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Restaurant Logo</label>
+                <div class="image-upload" id="logo-upload">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p>Click to upload or drag and drop</p>
+                  <p>PNG, JPG, GIF up to 5MB</p>
+                  <input
+                    type="file"
+                    id="logo-file"
+                    name="logo"
+                    accept="image/*"
+                  />
+                </div>
+                <div class="image-preview" id="logo-preview"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu Items Card -->
+
+          <!-- Action Buttons -->
+          <div class="form-row">
+            <div class="form-col" style="text-align: right">
+              <button type="submit" class="btn btn-success" id="save-btn">
+                <i class="fas fa-save"></i> Save Restaurant
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Menu Item Modal -->
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+      <i class="fas fa-check-circle"></i>
+      <span id="notification-text">Restaurant saved successfully!</span>
+    </div>
+
+    <script>
+      // DOM Elements
+      const restaurantForm = document.getElementById("restaurant-form");
+      const menuItemsContainer = document.getElementById(
+        "menu-items-container"
+      );
+      const menuFieldsContainer = document.getElementById(
+        "menu-fields-container"
+      );
+      const noItemsMessage = document.getElementById("no-items-message");
+      const addMenuItemBtn = document.getElementById("add-menu-item");
+      const menuItemModal = document.getElementById("menu-item-modal");
+      const menuItemForm = document.getElementById("menu-item-form");
+      const modalClose = document.getElementById("modal-close");
+      const modalCancel = document.getElementById("modal-cancel");
+      const modalSave = document.getElementById("modal-save");
+      const modalTitle = document.getElementById("modal-title");
+      const saveBtn = document.getElementById("save-btn");
+      const cancelBtn = document.getElementById("cancel-btn");
+      const notification = document.getElementById("notification");
+      const notificationText = document.getElementById("notification-text");
+
+      // Image Upload Elements
+      const logoUpload = document.getElementById("logo-upload");
+      const logoFile = document.getElementById("logo-file");
+      const logoPreview = document.getElementById("logo-preview");
+      const dishImageUpload = document.getElementById("dish-image-upload");
+      const dishImageFile = document.getElementById("dish-image-file");
+      const dishImagePreview = document.getElementById("dish-image-preview");
+
+      // Form Elements
+      const restaurantName = document.getElementById("restaurant-name");
+      const cuisineType = document.getElementById("cuisine-type");
+      const restaurantAddress = document.getElementById("restaurant-address");
+      const contactEmail = document.getElementById("contact-email");
+      const contactPhone = document.getElementById("contact-phone");
+      const restaurantActive = document.getElementById("restaurant-active");
+
+      // Modal Form Elements
+      const dishName = document.getElementById("dish-name");
+      const dishPrice = document.getElementById("dish-price");
+      const dishDescription = document.getElementById("dish-description");
+      const dishCategory = document.getElementById("dish-category");
+      const specialTag = document.getElementById("special-tag");
+      const popularTag = document.getElementById("popular-tag");
+
+      // State
+      let menuItems = [];
+      let editingIndex = -1;
+      let menuItemCounter = 0;
+
+      // Event Listeners
+      addMenuItemBtn.addEventListener("click", openAddModal);
+      modalClose.addEventListener("click", closeModal);
+      modalCancel.addEventListener("click", closeModal);
+      menuItemForm.addEventListener("submit", saveMenuItem);
+      restaurantForm.addEventListener("submit", saveRestaurant);
+      cancelBtn.addEventListener("click", cancelForm);
+
+      // Image Upload Handlers
+      logoFile.addEventListener("change", function (e) {
+        handleImageUpload(e, logoPreview);
+      });
+
+      dishImageFile.addEventListener("change", function (e) {
+        handleImageUpload(e, dishImagePreview);
+      });
+
+      // Functions
+      function openAddModal() {
+        editingIndex = -1;
+        modalTitle.textContent = "Add Menu Item";
+        resetModalForm();
+        menuItemModal.style.display = "flex";
+      }
+
+      function openEditModal(index) {
+        editingIndex = index;
+        const item = menuItems[index];
+
+        modalTitle.textContent = "Edit Menu Item";
+        dishName.value = item.name;
+        dishPrice.value = item.price;
+        dishDescription.value = item.description;
+        dishCategory.value = item.category;
+        specialTag.checked = item.special;
+        popularTag.checked = item.popular;
+
+        // Handle image preview if exists
+        if (item.image) {
+          dishImagePreview.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+          dishImagePreview.style.display = "block";
+        } else {
+          dishImagePreview.style.display = "none";
+        }
+
+        menuItemModal.style.display = "flex";
+      }
+
+      function closeModal() {
+        menuItemModal.style.display = "none";
+      }
+
+      function resetModalForm() {
+        dishName.value = "";
+        dishPrice.value = "";
+        dishDescription.value = "";
+        dishCategory.value = "";
+        specialTag.checked = false;
+        popularTag.checked = false;
+        dishImagePreview.style.display = "none";
+        dishImageFile.value = "";
+      }
+
+      function saveMenuItem() {
+        // Basic validation
+        if (!dishName.value.trim()) {
+          showNotification("Please enter a dish name", "error");
+          return;
+        }
+
+        if (!dishPrice.value || parseFloat(dishPrice.value) <= 0) {
+          showNotification("Please enter a valid price", "error");
+          return;
+        }
+
+        if (!dishCategory.value) {
+          showNotification("Please select a category", "error");
+          return;
+        }
+
+        const item = {
+          id:
+            editingIndex === -1
+              ? menuItemCounter++
+              : menuItems[editingIndex].id,
+          name: dishName.value,
+          price: parseFloat(dishPrice.value).toFixed(2),
+          description: dishDescription.value,
+          category: dishCategory.value,
+          special: specialTag.checked,
+          popular: popularTag.checked,
+          image: dishImagePreview.querySelector("img")
+            ? dishImagePreview.querySelector("img").src
+            : null,
+        };
+
+        if (editingIndex === -1) {
+          // Add new item
+          menuItems.push(item);
+        } else {
+          // Update existing item
+          menuItems[editingIndex] = item;
+        }
+
+        renderMenuItems();
+        updateMenuFields();
+        closeModal();
+        showNotification(
+          `Menu item ${editingIndex === -1 ? "added" : "updated"} successfully`
+        );
+      }
+
+      function deleteMenuItem(index) {
+        if (confirm("Are you sure you want to delete this menu item?")) {
+          menuItems.splice(index, 1);
+          renderMenuItems();
+          updateMenuFields();
+          showNotification("Menu item deleted successfully");
+        }
+      }
+
+      function renderMenuItems() {
+        if (menuItems.length === 0) {
+          noItemsMessage.style.display = "block";
+          menuItemsContainer.innerHTML = "";
+          menuItemsContainer.appendChild(noItemsMessage);
+          return;
+        }
+
+        noItemsMessage.style.display = "none";
+
+        let html = "";
+        menuItems.forEach((item, index) => {
+          html += `
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <div class="menu-item-title">${item.name}</div>
+                            <div class="menu-item-actions">
+                                <button type="button" onclick="openEditModal(${index})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button type="button" onclick="deleteMenuItem(${index})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="menu-item-details">
+                            <div>
+                                <strong>Price:</strong> $${item.price}<br>
+                                <strong>Category:</strong> ${
+                                  item.category.charAt(0).toUpperCase() +
+                                  item.category.slice(1)
+                                }<br>
+                                <strong>Description:</strong> ${
+                                  item.description || "No description"
+                                }
+                            </div>
+                            <div>
+                                ${
+                                  item.image
+                                    ? `<img src="${item.image}" alt="${item.name}" style="max-width: 120px; max-height: 120px; border-radius: 8px;">`
+                                    : '<div style="width: 120px; height: 120px; background: var(--bg-card); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);"><i class="fas fa-image fa-2x"></i></div>'
+                                }
+                            </div>
+                        </div>
+                        ${
+                          item.special
+                            ? '<div class="special-badge"><i class="fas fa-star"></i> Special</div>'
+                            : ""
+                        }
+                        ${
+                          item.popular
+                            ? '<div class="popular-badge"><i class="fas fa-fire"></i> Popular</div>'
+                            : ""
+                        }
+                    </div>
+                `;
+        });
+
+        menuItemsContainer.innerHTML = html;
+      }
+
+      function updateMenuFields() {
+        // Clear existing hidden fields
+        menuFieldsContainer.innerHTML = "";
+
+        // Add hidden fields for each menu item
+        menuItems.forEach((item, index) => {
+          const prefix = `menu_items[${index}]`;
+
+          // Create hidden inputs for each property
+          const fields = [
+            { name: `${prefix}[name]`, value: item.name },
+            { name: `${prefix}[price]`, value: item.price },
+            { name: `${prefix}[description]`, value: item.description || "" },
+            { name: `${prefix}[category]`, value: item.category },
+            { name: `${prefix}[special]`, value: item.special ? "1" : "0" },
+            { name: `${prefix}[popular]`, value: item.popular ? "1" : "0" },
+          ];
+
+          fields.forEach((field) => {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = field.name;
+            input.value = field.value;
+            menuFieldsContainer.appendChild(input);
+          });
+
+          // Handle image data if present
+          if (item.image && item.image.startsWith("data:")) {
+            const imageInput = document.createElement("input");
+            imageInput.type = "hidden";
+            imageInput.name = `${prefix}[image_data]`;
+            imageInput.value = item.image;
+            menuFieldsContainer.appendChild(imageInput);
+          }
+        });
+      }
+
+      function handleImageUpload(event, previewElement) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.match("image.*")) {
+          showNotification("Please select an image file", "error");
+          return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+          showNotification("Image size should be less than 5MB", "error");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          previewElement.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+          previewElement.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function saveRestaurant() {
+        // Basic validation
+        if (!restaurantName.value.trim()) {
+          showNotification("Please enter a restaurant name", "error");
+          restaurantName.focus();
+          return;
+        }
+
+        if (!restaurantAddress.value.trim()) {
+          showNotification("Please enter an address", "error");
+          restaurantAddress.focus();
+          return;
+        }
+
+        if (!contactEmail.value.trim()) {
+          showNotification("Please enter an email address", "error");
+          contactEmail.focus();
+          return;
+        }
+
+        if (!isValidEmail(contactEmail.value)) {
+          showNotification("Please enter a valid email address", "error");
+          contactEmail.focus();
+          return;
+        }
+
+        if (!contactPhone.value.trim()) {
+          showNotification("Please enter a phone number", "error");
+          contactPhone.focus();
+          return;
+        }
+
+        if (cuisineType.selectedOptions.length === 0) {
+          showNotification("Please select at least one cuisine type", "error");
+          return;
+        }
+
+        // Update menu fields before submission
+        updateMenuFields();
+
+        // In a real application, the form would be submitted to the server
+        // For demo purposes, we'll show a success message
+        showNotification("Restaurant saved successfully!");
+
+        // In a real implementation, you would let the form submit naturally
+        // or use fetch/axios to submit the form data
+        console.log(
+          "Form would be submitted with:",
+          new FormData(restaurantForm)
+        );
+
+        // Uncomment the line below to actually submit the form
+        // restaurantForm.submit();
+      }
+
+      function cancelForm() {
+        if (
+          confirm(
+            "Are you sure you want to cancel? All unsaved changes will be lost."
+          )
+        ) {
+          resetForm();
+          showNotification("Form cancelled");
+        }
+      }
+
+      function resetForm() {
+        restaurantForm.reset();
+        restaurantActive.checked = true;
+        resetOpeningHours();
+        logoPreview.style.display = "none";
+        menuItems = [];
+        menuItemCounter = 0;
+        renderMenuItems();
+        updateMenuFields();
+      }
+
+      function resetOpeningHours() {
+        const dayInputs = document.querySelectorAll(".day-hours input");
+        dayInputs.forEach((input) => {
+          input.value = "";
+        });
+      }
+
+      function isValidEmail(email) {
+        const re =
+          /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(String(email).toLowerCase());
+      }
+
+      function showNotification(message, type = "success") {
+        notificationText.textContent = message;
+        notification.className = "notification";
+        notification.classList.add(`notification-${type}`);
+        notification.classList.add("show");
+
+        setTimeout(() => {
+          notification.classList.remove("show");
+        }, 4000);
+      }
+
+      // Initialize
+      renderMenuItems();
+      updateMenuFields();
+    </script>
+  </body>
+</html>

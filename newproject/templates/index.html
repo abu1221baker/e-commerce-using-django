@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusBite | Premium Food Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f0f14;
+            --bg-card: #1a1a24;
+            --bg-card-light: #232332;
+            --accent-primary: #ff5a1f;
+            --accent-secondary: #00e6b8;
+            --accent-tertiary: #ff2975;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0c0;
+            --text-muted: #6c6c80;
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+            --border-radius-lg: 24px;
+            --shadow-glow: 0 0 20px rgba(255, 90, 31, 0.3);
+            --shadow-glow-secondary: 0 0 20px rgba(0, 230, 184, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 15, 20, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--accent-primary);
+            text-shadow: var(--shadow-glow);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 8px 16px;
+            width: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        .search-container button i {
+            background-color:black;
+            color:white;
+        
+        }
+        .search-container button  {
+            color:white;
+            
+        
+        }
+        .search-container:focus-within {
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .location-selector {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+            padding-right: 15px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .location-selector i {
+            color: var(--accent-primary);
+            margin-right: 5px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            padding: 8px 0;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .header-buttons button a{
+            text-decoration:none;
+            color:white;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius-sm);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 90, 31, 0.1);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff6a3c;
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: radial-gradient(circle at top right, rgba(255, 90, 31, 0.1), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(0, 230, 184, 0.1), transparent 40%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff, var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .hero-image-container {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-card-light));
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            border-radius: var(--border-radius-lg);
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+        }
+
+        .food-illustration {
+            width: 80%;
+            height: 80%;
+            background: linear-gradient(135deg, rgba(255, 90, 31, 0.1), rgba(0, 230, 184, 0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .food-item {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .food-item:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            background: linear-gradient(135deg, #ff5a1f, #ff8c5a);
+            animation-delay: 0s;
+        }
+
+        .food-item:nth-child(2) {
+            top: 60%;
+            left: 20%;
+            background: linear-gradient(135deg, #00e6b8, #5affd8);
+            animation-delay: 1s;
+        }
+
+        .food-item:nth-child(3) {
+            top: 30%;
+            right: 20%;
+            background: linear-gradient(135deg, #ff2975, #ff6ba3);
+            animation-delay: 2s;
+        }
+
+        .food-item:nth-child(4) {
+            bottom: 20%;
+            right: 15%;
+            background: linear-gradient(135deg, #9d4edd, #c77dff);
+            animation-delay: 3s;
+        }
+
+        /* Categories Section */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-primary), transparent);
+            margin-left: 20px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-glow);
+            border-color: var(--accent-primary);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+            background: var(--bg-card-light);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .category-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Restaurants Section */
+        .restaurants-container {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 10px 5px 30px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-primary) var(--bg-card);
+        }
+
+        .restaurants-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .restaurants-container::-webkit-scrollbar-track {
+            background: var(--bg-card);
+            border-radius: 10px;
+        }
+
+        .restaurants-container::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 10px;
+        }
+
+        .restaurant-card {
+            min-width: 280px;
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .restaurant-image {
+            height: 180px;
+            background: var(--bg-card-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restaurant-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, var(--bg-card), transparent);
+        }
+
+        .restaurant-info {
+            padding: 20px;
+        }
+
+        .restaurant-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .restaurant-cuisine {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .restaurant-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent-secondary);
+        }
+
+        .delivery-time {
+            color: var(--text-secondary);
+        }
+
+        /* Offers Section */
+        .offers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-card-light));
+            border-radius: var(--border-radius);
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow-secondary);
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 230, 184, 0.1), transparent 70%);
+            z-index: 0;
+        }
+
+        .offer-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: rgba(0, 230, 184, 0.1);
+            color: var(--accent-secondary);
+            z-index: 1;
+        }
+
+        .offer-content {
+            z-index: 1;
+        }
+
+        .offer-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .offer-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--accent-secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card-light);
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Floating Track Order Button */
+        .track-order {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: var(--shadow-glow);
+            cursor: pointer;
+            z-index: 99;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .track-order:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes borderGlow {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 90, 31, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 90, 31, 0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .search-container {
+                width: 60%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-container {
+                width: 100%;
+                order: 3;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .categories {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Nexus<span>Bite</span></a>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search for restaurants or dishes...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                
+                <div class="header-buttons">
+                    <button class="btn btn-outline">Partner with Us</button>
+                    <button class="btn btn-primary"><a href="{% url 'logout_function' %}">logout</a></button>
+                    <button class="btn btn-outline">{{request.user}}</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Order food, groceries & more — delivered fast.</h1>
+                    <p class="hero-subtitle">Your cravings, one tap away. Premium delivery experience with futuristic convenience.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Order Now</button>
+                        <button class="btn btn-outline">View Restaurants</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-container">
+                        <div class="food-illustration">
+                            <div class="food-item"><i class="fa-solid fa-truck"></i></div>
+                            <div class="food-item"><i class="fa-solid fa-pizza-slice"></i></div>
+                            <div class="food-item"><i class="fa-solid fa-store"></i></div>
+                            <div class="food-item"><i class="fa-solid fa-burger"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">What are you craving?</h2>
+            <div class="categories">
+                <div class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-burger"></i></div>
+                    <h3 class="category-title">Food Delivery</h3>
+                    <p class="category-desc">Up to 60% Off</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <h3 class="category-title">Instamart</h3>
+                    <p class="category-desc">Groceries in minutes</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <h3 class="category-title">Dineout</h3>
+                    <p class="category-desc">Save 50% at restaurants</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                    <h3 class="category-title">Beverages</h3>
+                    <p class="category-desc">Coffee, tea & more</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Restaurants Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Trending Restaurants</h2>
+            <div class="restaurants-container">
+                <div class="restaurant-card">
+                    <div class="restaurant-image"></div>
+                    <div class="restaurant-info">
+                        <h3 class="restaurant-name">Neon Noodles</h3>
+                        <p class="restaurant-cuisine">Asian • Chinese • Thai</p>
+                        <div class="restaurant-details">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                            <div class="delivery-time">25-35 min</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-image"></div>
+                    <div class="restaurant-info">
+                        <h3 class="restaurant-name">Quantum Pizza</h3>
+                        <p class="restaurant-cuisine">Italian • Pizza • Fast Food</p>
+                        <div class="restaurant-details">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.5</span>
+                            </div>
+                            <div class="delivery-time">20-30 min</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-image"></div>
+                    <div class="restaurant-info">
+                        <h3 class="restaurant-name">Cyber Burger</h3>
+                        <p class="restaurant-cuisine">American • Burgers • Fast Food</p>
+                        <div class="restaurant-details">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                            <div class="delivery-time">15-25 min</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-image"></div>
+                    <div class="restaurant-info">
+                        <h3 class="restaurant-name">Fusion Tacos</h3>
+                        <p class="restaurant-cuisine">Mexican • Fusion • Street Food</p>
+                        <div class="restaurant-details">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.6</span>
+                            </div>
+                            <div class="delivery-time">30-40 min</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="restaurant-card">
+                    <div class="restaurant-image"></div>
+                    <div class="restaurant-info">
+                        <h3 class="restaurant-name">Sushi Matrix</h3>
+                        <p class="restaurant-cuisine">Japanese • Sushi • Asian</p>
+                        <div class="restaurant-details">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                            <div class="delivery-time">35-45 min</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Exclusive Offers</h2>
+            <div class="offers-container">
+                <div class="offer-card">
+                    <div class="offer-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="offer-content">
+                        <h3 class="offer-title">50% OFF</h3>
+                        <p class="offer-desc">On your first order with code: NEXUS50</p>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="offer-content">
+                        <h3 class="offer-title">Free Delivery</h3>
+                        <p class="offer-desc">On orders above $25 for a limited time</p>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="offer-content">
+                        <h3 class="offer-title">Bonus Points</h3>
+                        <p class="offer-desc">Earn double loyalty points this week</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>NexusBite</h3>
+                    <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">Premium food delivery with futuristic convenience.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Team</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help & Support</a></li>
+                        <li><a href="#">Partner With Us</a></li>
+                        <li><a href="#">Ride With Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Tax Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 NexusBite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Track Order Button -->
+    <div class="track-order">
+        <i class="fas fa-shipping-fast"></i>
+    </div>
+
+    <script>
+        // Simple animation for category cards on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryCards = document.querySelectorAll('.category-card');
+            const restaurantCards = document.querySelectorAll('.restaurant-card');
+            const offerCards = document.querySelectorAll('.offer-card');
+            
+            // Add animation delay to each card
+            categoryCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            restaurantCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            offerCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Add scroll animation
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all cards
+            const allCards = [...categoryCards, ...restaurantCards, ...offerCards];
+            allCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
